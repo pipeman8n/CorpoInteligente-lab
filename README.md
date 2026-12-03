@@ -1,0 +1,31 @@
+# CorpoInteligente-lab — sandbox para o Google AI Studio
+
+Espelho **achatado** do frontend do ShapeInForma (repo de produção: `pipeman8n/CorpoInteligente`).
+Existe por dois motivos:
+
+1. O Build do Google AI Studio espera o app na **raiz** do repositório (React + runtime Node).
+   No repo de produção o frontend vive em `frontend/`.
+2. **Isolamento**: o repo de produção tem GitHub Actions que publica em Firebase Hosting
+   (`https://shapeinforma.holofoti.com`) a cada push na `main` que toque `frontend/**`.
+   O AI Studio dá push direto no branch conectado, sem PR. Apontar ele para a `main` de produção
+   significaria deploy automático de qualquer alteração da IA. Aqui não existe CI nenhum.
+
+## Como usar no AI Studio
+1. `https://aistudio.google.com/apps` → **Build**
+2. No campo de prompt: **+ (Add files)** → **Import from GitHub**
+3. Autorizar o GitHub App do AI Studio com acesso **apenas** a este repositório
+4. Selecionar `pipeman8n/CorpoInteligente-lab` e a branch `main`
+5. O agente lê `GEMINI.md` (briefing, regras e fila de melhorias) e `src/`
+
+Sync depois em **Settings (⚙️) → GitHub**: Push / Pull, com diálogo de conflitos.
+
+## Rodar local
+```bash
+npm ci
+npm run dev
+npm run build
+```
+
+## Regra de ouro
+Nada deste repo vai para produção sozinho. Melhoria aprovada aqui é portada para
+`frontend/` no repo de produção, por PR revisado.
