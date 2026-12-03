@@ -39,3 +39,25 @@ rsync -a --delete \
   /root/repos/CorpoInteligente/frontend/ /root/repos/CorpoInteligente-lab/
 cd /root/repos/CorpoInteligente-lab && npm ci && git add -A && git commit -m "sync: espelha frontend de producao" && git push
 ```
+
+## Publicar a partir do AI Studio (opcional)
+
+O AI Studio publica em **Cloud Run gerenciado**, com URL própria — não mexe em
+`shapeinforma.holofoti.com` nem no Firebase. Dois caminhos:
+
+- **Google Cloud Starter Tier** — até **2 apps publicados**, sem projeto GCP e sem cartão.
+  URL `https://<nome-que-voce-escolher>.ai.studio` (primeiro a pedir, leva).
+  Não é elegível se a conta já teve conta de billing do Cloud ativa/antiga, se entra
+  por Google Workspace, ou se o Google ainda não tem evidência de atividade suficiente.
+- **Projeto Google Cloud pago** — libera domínio próprio, quotas e recursos maiores.
+
+Passos: **Publish** (canto superior direito) → confirmar projeto → escolher o subdomínio
+`.ai.studio` → **Publish your app**.
+
+Duas coisas para não esquecer:
+1. A versão publicada é uma **cópia congelada**: mudou o código, precisa **republish**.
+2. Se o app usa login Supabase, a nova URL precisa entrar em **Site URL / Redirect URLs**
+   no painel do Supabase Auth, senão o login quebra na URL publicada.
+
+Produção continua sendo Firebase Hosting via GitHub Actions neste repo de trabalho:
+o AI Studio é para revisar, testar e experimentar.
