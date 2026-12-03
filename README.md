@@ -29,3 +29,13 @@ npm run build
 ## Regra de ouro
 Nada deste repo vai para produção sozinho. Melhoria aprovada aqui é portada para
 `frontend/` no repo de produção, por PR revisado.
+
+## Atualizar o lab a partir da produção
+Quando o frontend de produção evoluir, reespelhe (sem `node_modules`, `dist` nem config do Firebase):
+```bash
+rsync -a --delete \
+  --exclude node_modules --exclude dist --exclude .firebase \
+  --exclude firebase.json --exclude .firebaserc --exclude tsconfig.tsbuildinfo \
+  /root/repos/CorpoInteligente/frontend/ /root/repos/CorpoInteligente-lab/
+cd /root/repos/CorpoInteligente-lab && npm ci && git add -A && git commit -m "sync: espelha frontend de producao" && git push
+```
